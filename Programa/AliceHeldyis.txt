@@ -630,9 +630,9 @@ import java.util.ArrayList;
 
 /* 
                         PARSER.CUP
-Descripcion: Revisa que el programa este bien escrito (sintaxis) y que tenga sentido (semantica), y pide el codigo intermedio.
+Descripcion: Revisa la sintaxis y la semantica del programa y construye el codigo intermedio (TAC). La traduccion a ensamblador MIPS es una fase posterior coordinada por Main.
 Entrada: Los tokens que entrega el Lexer.
-Salida: La tabla de simbolos, los errores semanticos y el codigo intermedio.
+Salida: La tabla de simbolos, los errores sintacticos y semanticos, y el codigo intermedio cuando el programa es valido.
 Restricciones: CUP lo convierte en parser.java y sym.java (build.bat).
  */
 
@@ -1626,7 +1626,7 @@ parser code {:
      * Descripcion: Revisa un write y escribe su instruccion.
      * Entrada: Valor y posicion.
      * Salida: Ninguna.
-     * Restricciones: Solo int, float o string.
+     * Restricciones: Solo int, float, bool o string.
      */
     public void escribir(Atrib valor, int linea, int columna) {
 
@@ -1634,9 +1634,9 @@ parser code {:
             return;
         }
 
-        boolean tipoPermitido = esNumerico(valor.tipo) || valor.tipo.equals("string");
+        boolean tipoPermitido = esNumerico(valor.tipo) || valor.tipo.equals("bool") || valor.tipo.equals("string");
         if (!tipoPermitido) {
-            reportar("Entrada/Salida", linea, columna, "write no permite valores de tipo " + valor.tipo);
+            reportar("Entrada/Salida", linea, columna, "write solo permite valores de tipo int, float, bool o string; se recibió " + valor.tipo);
             return;
         }
         gen.escribir(valor.lugar);
@@ -2936,3 +2936,52 @@ unidad ::= funcion_no_void | principal | funcion_void_invalida ;
  * Restricciones: Al final revisa que exista principal.
  */
 programa ::= lista_globales unidades_programa {: parser.finPrograma(); :} ;
+
+
+/* ============================================================
+             FASE 5: TRADUCCION DEL TAC A MIPS
+   ============================================================ */
+
+La generacion de ensamblador no se realiza dentro de las reglas de CUP.
+Cuando el analisis lexico, sintactico y semantico termina sin errores, Main
+guarda el codigo intermedio y lo entrega a GeneradorMIPS. Si hay errores o el
+analisis se interrumpe, no se genera TAC ni ensamblador MIPS.
+
+ENTRADA:
+El texto TAC producido por Generador, junto con el archivo fuente .cmm para
+determinar el nombre del archivo de salida.
+
+SALIDA:
+Un archivo .asm en Programa/salida/mips/<nombre-del-programa>.asm. El codigo
+usa las directivas .data y .text y esta preparado para ejecutarse en QtSpim.
+
+PROCESO:
+1. LectorDeFunciones hace una primera pasada sobre el TAC para identificar
+   funciones, parametros, variables locales, arreglos y temporales.
+2. MarcoFuncion calcula el espacio y los desplazamientos de cada funcion.
+   Los parametros se localizan con respecto a $fp y las variables locales,
+   arreglos y temporales ocupan espacio en la pila.
+3. GeneradorMIPS traduce las instrucciones del TAC. SeccionDatosMIPS organiza
+   en la seccion .data las variables y arreglos globales, los temporales
+   usados fuera de funciones, los textos y las constantes float. Las
+   instrucciones ejecutables quedan en .text.
+4. El codigo de arranque inicializa las variables globales y salta a
+   void$principal. Las funciones guardan y restauran $ra y $fp; las llamadas
+   pasan argumentos por la pila y usan jal. Al terminar principal se ejecuta
+   el servicio de salida de MIPS.
+
+OPERACIONES TRADUCIDAS:
+- Enteros: suma, resta, multiplicacion, division entera (//), residuo, potencia,
+  comparaciones y operaciones logicas.
+- Float: suma, resta, multiplicacion, division y comparaciones mediante
+  instrucciones del coprocesador MIPS.
+- Control: etiquetas, saltos condicionales y directos para if, ciclos y break.
+- Funciones: parametros, llamadas, valores de retorno y marcos de pila.
+- Entrada/salida: read para int, float y char; write para int, float, bool y
+  string, mediante servicios del sistema MIPS. Cada write agrega una nueva
+  linea; los booleanos se imprimen como true o false.
+- Arreglos: almacenamiento global en .data o local en la pila; el indice se
+  escala por cuatro bytes para calcular la direccion del elemento.
+
+La traduccion conserva el flujo del TAC y no aplica optimizaciones. El archivo
+.asm se genera unicamente para programas aceptados por las fases anteriores.

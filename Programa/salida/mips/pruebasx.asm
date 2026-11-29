@@ -1,17 +1,17 @@
 .data
 
 # ---------- variables del programa ----------
-var_letrica: .word 0
+var_v1: .word 0
 .align 2
-var__arr_: .space 80
-var__i_: .word 0
+var_v2: .space 80
+var_v3: .word 0
 .align 2
-var_arr: .space 12
-var_pi: .float 0.0
+var_v4: .space 12
+var_v5: .float 0.0
 .align 2
-var_notas: .space 12
-var_activo: .word 0
-var_saludo: .word 0
+var_v6: .space 12
+var_v7: .word 0
+var_v8: .word 0
 
 # ---------- temporales del codigo intermedio ----------
 tmp_char1: .word 0
@@ -48,58 +48,58 @@ txt_7: .asciiz "no es A"
 main:
     li $t0, 53                      # char1 = '5'
     sw $t0, tmp_char1
-    lw $t0, tmp_char1               # letrica = char1
-    sw $t0, var_letrica
+    lw $t0, tmp_char1               # v1 = char1
+    sw $t0, var_v1
     li $t0, 5                       # int2 = 5
     sw $t0, tmp_int2
-    lw $t0, tmp_int2                # _i_ = int2
-    sw $t0, var__i_
+    lw $t0, tmp_int2                # v3 = int2
+    sw $t0, var_v3
     li $t0, 22                      # int3 = 22
     sw $t0, tmp_int3
     li $t0, 10                      # int4 = 10
     sw $t0, tmp_int4
     li $t0, 11                      # int5 = 11
     sw $t0, tmp_int5
-    lw $t0, tmp_int3                # arr[0] = int3
-    la $t9, var_arr
+    lw $t0, tmp_int3                # v4[0] = int3
+    la $t9, var_v4
     sw $t0, 0($t9)
-    lw $t0, tmp_int4                # arr[1] = int4
-    la $t9, var_arr
+    lw $t0, tmp_int4                # v4[1] = int4
+    la $t9, var_v4
     addiu $t9, $t9, 4
     sw $t0, 0($t9)
-    lw $t0, tmp_int5                # arr[2] = int5
-    la $t9, var_arr
+    lw $t0, tmp_int5                # v4[2] = int5
+    la $t9, var_v4
     addiu $t9, $t9, 8
     sw $t0, 0($t9)
     l.s $f0, num_1                  # float6 = 3.14
     s.s $f0, tmp_float6
-    l.s $f0, tmp_float6             # pi = float6
-    s.s $f0, var_pi
+    l.s $f0, tmp_float6             # v5 = float6
+    s.s $f0, var_v5
     l.s $f0, num_2                  # float7 = 9.5
     s.s $f0, tmp_float7
     l.s $f0, num_3                  # float8 = 8.0
     s.s $f0, tmp_float8
     l.s $f0, num_4                  # float9 = 7.25
     s.s $f0, tmp_float9
-    l.s $f0, tmp_float7             # notas[0] = float7
-    la $t9, var_notas
+    l.s $f0, tmp_float7             # v6[0] = float7
+    la $t9, var_v6
     s.s $f0, 0($t9)
-    l.s $f0, tmp_float8             # notas[1] = float8
-    la $t9, var_notas
+    l.s $f0, tmp_float8             # v6[1] = float8
+    la $t9, var_v6
     addiu $t9, $t9, 4
     s.s $f0, 0($t9)
-    l.s $f0, tmp_float9             # notas[2] = float9
-    la $t9, var_notas
+    l.s $f0, tmp_float9             # v6[2] = float9
+    la $t9, var_v6
     addiu $t9, $t9, 8
     s.s $f0, 0($t9)
     li $t0, 1                       # bool10 = true
     sw $t0, tmp_bool10
-    lw $t0, tmp_bool10              # activo = bool10
-    sw $t0, var_activo
+    lw $t0, tmp_bool10              # v7 = bool10
+    sw $t0, var_v7
     la $t0, txt_1                   # string11 = "hola"
     sw $t0, tmp_string11
-    lw $t0, tmp_string11            # saludo = string11
-    sw $t0, var_saludo
+    lw $t0, tmp_string11            # v8 = string11
+    sw $t0, var_v8
     j void.principal                # inicio del programa: ir a principal
 
 # ============================================================
@@ -134,9 +134,9 @@ int.suma:
     sw $fp, 0($sp)
     move $fp, $sp
     addiu $sp, $sp, -80
-    lw $t0, 12($fp)                 # int13 = a
+    lw $t0, 12($fp)                 # int13 = v9
     sw $t0, -8($fp)
-    lw $t0, 8($fp)                  # int14 = b
+    lw $t0, 8($fp)                  # int14 = v10
     sw $t0, -12($fp)
     lw $t0, -8($fp)                 # int15 = int13 + int14
     lw $t1, -12($fp)
@@ -148,13 +148,13 @@ int.suma:
     lw $t1, -20($fp)
     mul $t2, $t0, $t1
     sw $t2, -24($fp)
-    lw $t0, -24($fp)                # r = int17
+    lw $t0, -24($fp)                # v11 = int17
     sw $t0, -4($fp)
-    lw $t0, -4($fp)                 # int18 = r
+    lw $t0, -4($fp)                 # int18 = v11
     sw $t0, -28($fp)
-    lw $t0, 12($fp)                 # int19 = a
+    lw $t0, 12($fp)                 # int19 = v9
     sw $t0, -32($fp)
-    lw $t0, 8($fp)                  # int20 = b
+    lw $t0, 8($fp)                  # int20 = v10
     sw $t0, -36($fp)
     lw $t0, -32($fp)                # int21 = int19 // int20
     lw $t1, -36($fp)
@@ -165,9 +165,9 @@ int.suma:
     lw $t1, -40($fp)
     sub $t2, $t0, $t1
     sw $t2, -44($fp)
-    lw $t0, -44($fp)                # r = int22
+    lw $t0, -44($fp)                # v11 = int22
     sw $t0, -4($fp)
-    lw $t0, -4($fp)                 # int23 = r
+    lw $t0, -4($fp)                 # int23 = v11
     sw $t0, -48($fp)
     li $t0, 3                       # int24 = 3
     sw $t0, -52($fp)
@@ -176,9 +176,9 @@ int.suma:
     div $t0, $t1
     mfhi $t2
     sw $t2, -56($fp)
-    lw $t0, -56($fp)                # r = int25
+    lw $t0, -56($fp)                # v11 = int25
     sw $t0, -4($fp)
-    lw $t0, -4($fp)                 # int26 = r
+    lw $t0, -4($fp)                 # int26 = v11
     sw $t0, -60($fp)
     li $t0, 2                       # int27 = 2
     sw $t0, -64($fp)
@@ -200,9 +200,9 @@ pot_fin_1:
     lw $t1, -72($fp)
     add $t2, $t0, $t1
     sw $t2, -76($fp)
-    lw $t0, -76($fp)                # r = int30
+    lw $t0, -76($fp)                # v11 = int30
     sw $t0, -4($fp)
-    lw $t0, -4($fp)                 # int31 = r
+    lw $t0, -4($fp)                 # int31 = v11
     sw $t0, -80($fp)
     lw $v0, -80($fp)                # return int31
     move $sp, $fp
@@ -225,17 +225,17 @@ float.promedio:
     sw $fp, 0($sp)
     move $fp, $sp
     addiu $sp, $sp, -28
-    l.s $f0, 12($fp)                # float32 = x
+    l.s $f0, 12($fp)                # float32 = v12
     s.s $f0, -8($fp)
-    l.s $f0, 8($fp)                 # float33 = y
+    l.s $f0, 8($fp)                 # float33 = v13
     s.s $f0, -12($fp)
     l.s $f0, -8($fp)                # float34 = float32 + float33
     l.s $f2, -12($fp)
     add.s $f4, $f0, $f2
     s.s $f4, -16($fp)
-    l.s $f0, -16($fp)               # total = float34
+    l.s $f0, -16($fp)               # v14 = float34
     s.s $f0, -4($fp)
-    l.s $f0, -4($fp)                # float35 = total
+    l.s $f0, -4($fp)                # float35 = v14
     s.s $f0, -20($fp)
     l.s $f0, num_5                  # float36 = 2.0
     s.s $f0, -24($fp)
@@ -264,7 +264,7 @@ char.inicial:
     sw $fp, 0($sp)
     move $fp, $sp
     addiu $sp, $sp, -12
-    lw $t0, 8($fp)                  # bool38 = mayus
+    lw $t0, 8($fp)                  # bool38 = v16
     sw $t0, -4($fp)
     lw $t0, -4($fp)                 # if bool38 goto inicial$if$1$bloque1
     bnez $t0, inicial.if.1.bloque1
@@ -283,7 +283,7 @@ inicial.if.1.bloque1:
 inicial.if.1.siguiente1:
 
 inicial.if.1.final:
-    lw $t0, 12($fp)                 # char40 = c
+    lw $t0, 12($fp)                 # char40 = v15
     sw $t0, -12($fp)
     lw $v0, -12($fp)                # return char40
     move $sp, $fp
@@ -306,9 +306,9 @@ bool.distintos:
     sw $fp, 0($sp)
     move $fp, $sp
     addiu $sp, $sp, -12
-    lw $t0, 12($fp)                 # int41 = a
+    lw $t0, 12($fp)                 # int41 = v17
     sw $t0, -4($fp)
-    lw $t0, 8($fp)                  # int42 = b
+    lw $t0, 8($fp)                  # int42 = v18
     sw $t0, -8($fp)
     lw $t0, -4($fp)                 # bool43 = int41 != int42
     lw $t1, -8($fp)
@@ -358,7 +358,7 @@ bool._funcionInt_:
     lw $t1, -32($fp)
     and $t2, $t0, $t1
     sw $t2, -36($fp)
-    lw $t0, -36($fp)                # result = bool51
+    lw $t0, -36($fp)                # v19 = bool51
     sw $t0, -4($fp)
 
 _funcionInt_.while.2.condicion:
@@ -369,7 +369,7 @@ _funcionInt_.while.2.condicion:
     j _funcionInt_.while.2.final    # goto _funcionInt_$while$2$final
 
 _funcionInt_.while.2.bloque:
-    lw $t0, var__i_                 # int53 = _i_
+    lw $t0, var_v3                  # int53 = v3
     sw $t0, -44($fp)
     lw $a0, -44($fp)                # write int53
     li $v0, 1
@@ -403,10 +403,10 @@ void.principal:
     sw $ra, 4($sp)
     sw $fp, 0($sp)
     move $fp, $sp
-    addiu $sp, $sp, -500
+    addiu $sp, $sp, -508
     li $t0, 10                      # int55 = 10
     sw $t0, -8($fp)
-    lw $t0, -8($fp)                 # var = int55
+    lw $t0, -8($fp)                 # v20 = int55
     sw $t0, -4($fp)
     li $t0, 22                      # int56 = 22
     sw $t0, -12($fp)
@@ -416,7 +416,7 @@ void.principal:
     lw $t1, -16($fp)
     slt $t2, $t0, $t1
     sw $t2, -20($fp)
-    lw $t0, -4($fp)                 # int59 = var
+    lw $t0, -4($fp)                 # int59 = v20
     sw $t0, -24($fp)
     li $t0, 5                       # int60 = 5
     sw $t0, -28($fp)
@@ -440,10 +440,10 @@ void.principal:
     j principal.if.3.siguiente1     # goto principal$if$3$siguiente1
 
 principal.if.3.bloque1:
-    sw $zero, -48($fp)              # declaracion# int y
+    sw $zero, -48($fp)              # declaracion# int v21
     li $t0, 97                      # char65 = 'a'
     sw $t0, -56($fp)
-    lw $t0, -56($fp)                # ch33 = char65
+    lw $t0, -56($fp)                # v22 = char65
     sw $t0, -52($fp)
     j principal.if.3.final          # goto principal$if$3$final
 
@@ -467,90 +467,90 @@ principal.if.3.siguiente1:
     j principal.if.3.siguiente2     # goto principal$if$3$siguiente2
 
 principal.if.3.bloque2:
-    sw $zero, -48($fp)              # declaracion# int y
+    sw $zero, -80($fp)              # declaracion# int v23
     j principal.if.3.final          # goto principal$if$3$final
 
 principal.if.3.siguiente2:
-    sw $zero, -48($fp)              # declaracion# int y
+    sw $zero, -84($fp)              # declaracion# int v24
     la $t0, txt_2                   # string71 = "sdff"
-    sw $t0, -84($fp)
-    lw $t0, -84($fp)                # str2 = string71
-    sw $t0, -80($fp)
+    sw $t0, -92($fp)
+    lw $t0, -92($fp)                # v25 = string71
+    sw $t0, -88($fp)
 
 principal.if.3.final:
-    sw $zero, -88($fp)              # declaracion# int x
+    sw $zero, -96($fp)              # declaracion# int v26
     li $t0, 22                      # int72 = 22
-    sw $t0, -104($fp)
-    li $t0, 10                      # int73 = 10
-    sw $t0, -108($fp)
-    li $t0, 11                      # int74 = 11
     sw $t0, -112($fp)
-    lw $t0, -104($fp)               # edades[0] = int72
-    addiu $t9, $fp, -100
+    li $t0, 10                      # int73 = 10
+    sw $t0, -116($fp)
+    li $t0, 11                      # int74 = 11
+    sw $t0, -120($fp)
+    lw $t0, -112($fp)               # v27[0] = int72
+    addiu $t9, $fp, -108
     sw $t0, 0($t9)
-    lw $t0, -108($fp)               # edades[1] = int73
-    addiu $t9, $fp, -100
+    lw $t0, -116($fp)               # v27[1] = int73
+    addiu $t9, $fp, -108
     addiu $t9, $t9, 4
     sw $t0, 0($t9)
-    lw $t0, -112($fp)               # edades[2] = int74
-    addiu $t9, $fp, -100
+    lw $t0, -120($fp)               # v27[2] = int74
+    addiu $t9, $fp, -108
     addiu $t9, $t9, 8
     sw $t0, 0($t9)
 
 principal.for.4.inicializacion:
     li $t0, 0                       # int75 = 0
-    sw $t0, -116($fp)
-    lw $t0, -116($fp)               # x = int75
-    sw $t0, -88($fp)
+    sw $t0, -124($fp)
+    lw $t0, -124($fp)               # v26 = int75
+    sw $t0, -96($fp)
 
 principal.for.4.condicion:
     j principal.for.4.bloque        # goto principal$for$4$bloque
 
 principal.for.4.incremento:
-    lw $t0, -88($fp)                # int76 = x
-    sw $t0, -120($fp)
-    lw $t0, -120($fp)               # int77 = int76 + 1
+    lw $t0, -96($fp)                # int76 = v26
+    sw $t0, -128($fp)
+    lw $t0, -128($fp)               # int77 = int76 + 1
     li $t1, 1
     add $t2, $t0, $t1
-    sw $t2, -124($fp)
-    lw $t0, -124($fp)               # x = int77
-    sw $t0, -88($fp)
+    sw $t2, -132($fp)
+    lw $t0, -132($fp)               # v26 = int77
+    sw $t0, -96($fp)
     j principal.for.4.condicion     # goto principal$for$4$condicion
 
 principal.for.4.bloque:
     la $t0, txt_3                   # string78 = "Hola mundo"
-    sw $t0, -128($fp)
-    lw $a0, -128($fp)               # write string78
+    sw $t0, -136($fp)
+    lw $a0, -136($fp)               # write string78
     li $v0, 4
     syscall
     li $a0, 10
     li $v0, 11
     syscall
-    lw $t0, -88($fp)                # int79 = x
-    sw $t0, -132($fp)
+    lw $t0, -96($fp)                # int79 = v26
+    sw $t0, -140($fp)
     li $t0, 10                      # int80 = 10
-    sw $t0, -136($fp)
-    lw $t0, -132($fp)               # bool81 = int79 > int80
-    lw $t1, -136($fp)
+    sw $t0, -144($fp)
+    lw $t0, -140($fp)               # bool81 = int79 > int80
+    lw $t1, -144($fp)
     sgt $t2, $t0, $t1
-    sw $t2, -140($fp)
-    lw $t0, -140($fp)               # if bool81 goto principal$if$5$bloque1
+    sw $t2, -148($fp)
+    lw $t0, -148($fp)               # if bool81 goto principal$if$5$bloque1
     bnez $t0, principal.if.5.bloque1
     j principal.if.5.siguiente1     # goto principal$if$5$siguiente1
 
 principal.if.5.bloque1:
-    addiu $t9, $fp, -100            # int82 = edades[2]
+    addiu $t9, $fp, -108            # int82 = v27[2]
     addiu $t9, $t9, 8
     lw $t0, 0($t9)
-    sw $t0, -144($fp)
+    sw $t0, -152($fp)
     li $t0, 1                       # int83 = 1
-    sw $t0, -148($fp)
-    lw $t0, -144($fp)               # int84 = int82 + int83
-    lw $t1, -148($fp)
+    sw $t0, -156($fp)
+    lw $t0, -152($fp)               # int84 = int82 + int83
+    lw $t1, -156($fp)
     add $t2, $t0, $t1
-    sw $t2, -152($fp)
-    lw $t0, -152($fp)               # edades[2] = int84
-    addiu $t9, $fp, -100
+    sw $t2, -160($fp)
+    lw $t0, -160($fp)               # v27[2] = int84
+    addiu $t9, $fp, -108
     addiu $t9, $t9, 8
     sw $t0, 0($t9)
     j principal.for.4.final         # goto principal$for$4$final
@@ -562,164 +562,164 @@ principal.if.5.final:
 
 principal.for.4.final:
     jal int.f                       # int85 = call int$f, 0
-    sw $v0, -160($fp)
-    lw $t0, -160($fp)               # uno = int85
-    sw $t0, -156($fp)
+    sw $v0, -168($fp)
+    lw $t0, -168($fp)               # v28 = int85
+    sw $t0, -164($fp)
     li $t0, 3                       # int86 = 3
-    sw $t0, -168($fp)
+    sw $t0, -176($fp)
     li $t0, 4                       # int87 = 4
-    sw $t0, -172($fp)
-    lw $t0, -168($fp)               # param int86
+    sw $t0, -180($fp)
+    lw $t0, -176($fp)               # param int86
     addiu $sp, $sp, -4
     sw $t0, 0($sp)
-    lw $t0, -172($fp)               # param int87
+    lw $t0, -180($fp)               # param int87
     addiu $sp, $sp, -4
     sw $t0, 0($sp)
     jal int.suma                    # int88 = call int$suma, 2
     addiu $sp, $sp, 8
-    sw $v0, -176($fp)
-    lw $t0, -176($fp)               # s = int88
-    sw $t0, -164($fp)
-    lw $t0, var__i_                 # int89 = _i_
-    sw $t0, -180($fp)
+    sw $v0, -184($fp)
+    lw $t0, -184($fp)               # v29 = int88
+    sw $t0, -172($fp)
+    lw $t0, var_v3                  # int89 = v3
+    sw $t0, -188($fp)
     li $t0, 2                       # int90 = 2
-    sw $t0, -184($fp)
-    lw $t0, -180($fp)               # param int89
+    sw $t0, -192($fp)
+    lw $t0, -188($fp)               # param int89
     addiu $sp, $sp, -4
     sw $t0, 0($sp)
-    lw $t0, -184($fp)               # param int90
+    lw $t0, -192($fp)               # param int90
     addiu $sp, $sp, -4
     sw $t0, 0($sp)
     jal int.suma                    # int91 = call int$suma, 2
     addiu $sp, $sp, 8
-    sw $v0, -188($fp)
+    sw $v0, -196($fp)
     l.s $f0, num_6                  # float92 = 7.5
-    s.s $f0, -196($fp)
-    l.s $f0, var_pi                 # float93 = pi
-    s.s $f0, -200($fp)
-    l.s $f0, -196($fp)              # param float92
+    s.s $f0, -204($fp)
+    l.s $f0, var_v5                 # float93 = v5
+    s.s $f0, -208($fp)
+    l.s $f0, -204($fp)              # param float92
     addiu $sp, $sp, -4
     s.s $f0, 0($sp)
-    l.s $f0, -200($fp)              # param float93
+    l.s $f0, -208($fp)              # param float93
     addiu $sp, $sp, -4
     s.s $f0, 0($sp)
     jal float.promedio              # float94 = call float$promedio, 2
     addiu $sp, $sp, 8
-    s.s $f0, -204($fp)
-    l.s $f0, -204($fp)              # prom = float94
-    s.s $f0, -192($fp)
-    lw $t0, var_letrica             # char95 = letrica
-    sw $t0, -212($fp)
-    lw $t0, var_activo              # bool96 = activo
-    sw $t0, -216($fp)
-    lw $t0, -212($fp)               # param char95
+    s.s $f0, -212($fp)
+    l.s $f0, -212($fp)              # v30 = float94
+    s.s $f0, -200($fp)
+    lw $t0, var_v1                  # char95 = v1
+    sw $t0, -220($fp)
+    lw $t0, var_v7                  # bool96 = v7
+    sw $t0, -224($fp)
+    lw $t0, -220($fp)               # param char95
     addiu $sp, $sp, -4
     sw $t0, 0($sp)
-    lw $t0, -216($fp)               # param bool96
+    lw $t0, -224($fp)               # param bool96
     addiu $sp, $sp, -4
     sw $t0, 0($sp)
     jal char.inicial                # char97 = call char$inicial, 2
     addiu $sp, $sp, 8
-    sw $v0, -220($fp)
-    lw $t0, -220($fp)               # c = char97
-    sw $t0, -208($fp)
-    lw $t0, -164($fp)               # int98 = s
-    sw $t0, -228($fp)
+    sw $v0, -228($fp)
+    lw $t0, -228($fp)               # v31 = char97
+    sw $t0, -216($fp)
+    lw $t0, -172($fp)               # int98 = v29
+    sw $t0, -236($fp)
     li $t0, 7                       # int99 = 7
-    sw $t0, -232($fp)
-    lw $t0, -228($fp)               # param int98
+    sw $t0, -240($fp)
+    lw $t0, -236($fp)               # param int98
     addiu $sp, $sp, -4
     sw $t0, 0($sp)
-    lw $t0, -232($fp)               # param int99
+    lw $t0, -240($fp)               # param int99
     addiu $sp, $sp, -4
     sw $t0, 0($sp)
     jal bool.distintos              # bool100 = call bool$distintos, 2
     addiu $sp, $sp, 8
-    sw $v0, -236($fp)
-    lw $t0, -236($fp)               # dif = bool100
-    sw $t0, -224($fp)
-    jal bool._funcionInt_           # bool101 = call bool$_funcionInt_, 0
     sw $v0, -244($fp)
-    lw $t0, -244($fp)               # resultadoBool = bool101
-    sw $t0, -240($fp)
-    li $v0, 5                       # read var
+    lw $t0, -244($fp)               # v32 = bool100
+    sw $t0, -232($fp)
+    jal bool._funcionInt_           # bool101 = call bool$_funcionInt_, 0
+    sw $v0, -252($fp)
+    lw $t0, -252($fp)               # v33 = bool101
+    sw $t0, -248($fp)
+    li $v0, 5                       # read v20
     syscall
     sw $v0, -4($fp)
-    li $v0, 12                      # read c
+    li $v0, 12                      # read v31
     syscall
     move $t0, $v0
-    sb $t0, -208($fp)
-    li $v0, 5                       # read _arr_[0]
+    sw $t0, -216($fp)
+    li $v0, 5                       # read v2[0]
     syscall
-    la $t9, var__arr_
+    la $t9, var_v2
     sw $v0, 0($t9)
-    lw $t0, -164($fp)               # int102 = s
-    sw $t0, -248($fp)
-    lw $a0, -248($fp)               # write int102
+    lw $t0, -172($fp)               # int102 = v29
+    sw $t0, -256($fp)
+    lw $a0, -256($fp)               # write int102
     li $v0, 1
     syscall
     li $a0, 10
     li $v0, 11
     syscall
-    l.s $f0, -192($fp)              # float103 = prom
-    s.s $f0, -252($fp)
-    l.s $f12, -252($fp)             # write float103
+    l.s $f0, -200($fp)              # float103 = v30
+    s.s $f0, -260($fp)
+    l.s $f12, -260($fp)             # write float103
     li $v0, 2
     syscall
     li $a0, 10
     li $v0, 11
     syscall
-    lw $t0, var_saludo              # string104 = saludo
-    sw $t0, -256($fp)
-    lw $a0, -256($fp)               # write string104
+    lw $t0, var_v8                  # string104 = v8
+    sw $t0, -264($fp)
+    lw $a0, -264($fp)               # write string104
     li $v0, 4
     syscall
     li $a0, 10
     li $v0, 11
     syscall
     li $t0, -5                      # int105 = -5
-    sw $t0, -260($fp)
-    lw $a0, -260($fp)               # write int105
+    sw $t0, -268($fp)
+    lw $a0, -268($fp)               # write int105
     li $v0, 1
     syscall
     li $a0, 10
     li $v0, 11
     syscall
     li $t0, 3                       # int106 = 3
-    sw $t0, -268($fp)
-    lw $t0, -268($fp)               # contador = int106
-    sw $t0, -264($fp)
+    sw $t0, -276($fp)
+    lw $t0, -276($fp)               # v34 = int106
+    sw $t0, -272($fp)
 
 principal.while.6.condicion:
-    lw $t0, -264($fp)               # int107 = contador
-    sw $t0, -272($fp)
+    lw $t0, -272($fp)               # int107 = v34
+    sw $t0, -280($fp)
     li $t0, 0                       # int108 = 0
-    sw $t0, -276($fp)
-    lw $t0, -272($fp)               # bool109 = int107 > int108
-    lw $t1, -276($fp)
+    sw $t0, -284($fp)
+    lw $t0, -280($fp)               # bool109 = int107 > int108
+    lw $t1, -284($fp)
     sgt $t2, $t0, $t1
-    sw $t2, -280($fp)
-    lw $t0, -280($fp)               # if bool109 goto principal$while$6$bloque
+    sw $t2, -288($fp)
+    lw $t0, -288($fp)               # if bool109 goto principal$while$6$bloque
     bnez $t0, principal.while.6.bloque
     j principal.while.6.final       # goto principal$while$6$final
 
 principal.while.6.bloque:
-    lw $t0, -264($fp)               # int110 = contador
-    sw $t0, -284($fp)
+    lw $t0, -272($fp)               # int110 = v34
+    sw $t0, -292($fp)
     li $t0, 3                       # int111 = 3
-    sw $t0, -288($fp)
-    lw $t0, -284($fp)               # bool112 = int110 == int111
-    lw $t1, -288($fp)
+    sw $t0, -296($fp)
+    lw $t0, -292($fp)               # bool112 = int110 == int111
+    lw $t1, -296($fp)
     seq $t2, $t0, $t1
-    sw $t2, -292($fp)
-    lw $t0, -292($fp)               # if bool112 goto principal$if$7$bloque1
+    sw $t2, -300($fp)
+    lw $t0, -300($fp)               # if bool112 goto principal$if$7$bloque1
     bnez $t0, principal.if.7.bloque1
     j principal.if.7.siguiente1     # goto principal$if$7$siguiente1
 
 principal.if.7.bloque1:
     la $t0, txt_4                   # string113 = "tres"
-    sw $t0, -296($fp)
-    lw $a0, -296($fp)               # write string113
+    sw $t0, -304($fp)
+    lw $a0, -304($fp)               # write string113
     li $v0, 4
     syscall
     li $a0, 10
@@ -728,22 +728,22 @@ principal.if.7.bloque1:
     j principal.if.7.final          # goto principal$if$7$final
 
 principal.if.7.siguiente1:
-    lw $t0, -264($fp)               # int114 = contador
-    sw $t0, -300($fp)
+    lw $t0, -272($fp)               # int114 = v34
+    sw $t0, -308($fp)
     li $t0, 2                       # int115 = 2
-    sw $t0, -304($fp)
-    lw $t0, -300($fp)               # bool116 = int114 == int115
-    lw $t1, -304($fp)
+    sw $t0, -312($fp)
+    lw $t0, -308($fp)               # bool116 = int114 == int115
+    lw $t1, -312($fp)
     seq $t2, $t0, $t1
-    sw $t2, -308($fp)
-    lw $t0, -308($fp)               # if bool116 goto principal$if$7$bloque2
+    sw $t2, -316($fp)
+    lw $t0, -316($fp)               # if bool116 goto principal$if$7$bloque2
     bnez $t0, principal.if.7.bloque2
     j principal.if.7.siguiente2     # goto principal$if$7$siguiente2
 
 principal.if.7.bloque2:
     la $t0, txt_5                   # string117 = "dos"
-    sw $t0, -312($fp)
-    lw $a0, -312($fp)               # write string117
+    sw $t0, -320($fp)
+    lw $a0, -320($fp)               # write string117
     li $v0, 4
     syscall
     li $a0, 10
@@ -752,22 +752,22 @@ principal.if.7.bloque2:
     j principal.if.7.final          # goto principal$if$7$final
 
 principal.if.7.siguiente2:
-    lw $t0, -264($fp)               # int118 = contador
-    sw $t0, -316($fp)
+    lw $t0, -272($fp)               # int118 = v34
+    sw $t0, -324($fp)
     li $t0, 1                       # int119 = 1
-    sw $t0, -320($fp)
-    lw $t0, -316($fp)               # bool120 = int118 <= int119
-    lw $t1, -320($fp)
+    sw $t0, -328($fp)
+    lw $t0, -324($fp)               # bool120 = int118 <= int119
+    lw $t1, -328($fp)
     sle $t2, $t0, $t1
-    sw $t2, -324($fp)
-    lw $t0, -324($fp)               # if bool120 goto principal$if$7$bloque3
+    sw $t2, -332($fp)
+    lw $t0, -332($fp)               # if bool120 goto principal$if$7$bloque3
     bnez $t0, principal.if.7.bloque3
     j principal.if.7.siguiente3     # goto principal$if$7$siguiente3
 
 principal.if.7.bloque3:
     la $t0, txt_6                   # string121 = "uno"
-    sw $t0, -328($fp)
-    lw $a0, -328($fp)               # write string121
+    sw $t0, -336($fp)
+    lw $a0, -336($fp)               # write string121
     li $v0, 4
     syscall
     li $a0, 10
@@ -777,38 +777,38 @@ principal.if.7.bloque3:
 principal.if.7.siguiente3:
 
 principal.if.7.final:
-    lw $t0, -264($fp)               # int122 = contador
-    sw $t0, -332($fp)
+    lw $t0, -272($fp)               # int122 = v34
+    sw $t0, -340($fp)
     li $t0, 1                       # int123 = 1
-    sw $t0, -336($fp)
-    lw $t0, -332($fp)               # int124 = int122 - int123
-    lw $t1, -336($fp)
+    sw $t0, -344($fp)
+    lw $t0, -340($fp)               # int124 = int122 - int123
+    lw $t1, -344($fp)
     sub $t2, $t0, $t1
-    sw $t2, -340($fp)
-    lw $t0, -340($fp)               # contador = int124
-    sw $t0, -264($fp)
+    sw $t2, -348($fp)
+    lw $t0, -348($fp)               # v34 = int124
+    sw $t0, -272($fp)
     j principal.while.6.condicion   # goto principal$while$6$condicion
 
 principal.while.6.final:
-    lw $t0, -208($fp)               # char125 = c
-    sw $t0, -344($fp)
+    lw $t0, -216($fp)               # char125 = v31
+    sw $t0, -352($fp)
     li $t0, 65                      # char126 = 'A'
-    sw $t0, -348($fp)
-    lw $t0, -344($fp)               # bool127 = char125 == char126
-    lw $t1, -348($fp)
-    seq $t2, $t0, $t1
-    sw $t2, -352($fp)
-    lw $t0, -352($fp)               # bool128 = not bool127
-    xori $t0, $t0, 1
     sw $t0, -356($fp)
-    lw $t0, -356($fp)               # if bool128 goto principal$if$8$bloque1
+    lw $t0, -352($fp)               # bool127 = char125 == char126
+    lw $t1, -356($fp)
+    seq $t2, $t0, $t1
+    sw $t2, -360($fp)
+    lw $t0, -360($fp)               # bool128 = not bool127
+    xori $t0, $t0, 1
+    sw $t0, -364($fp)
+    lw $t0, -364($fp)               # if bool128 goto principal$if$8$bloque1
     bnez $t0, principal.if.8.bloque1
     j principal.if.8.siguiente1     # goto principal$if$8$siguiente1
 
 principal.if.8.bloque1:
     la $t0, txt_7                   # string129 = "no es A"
-    sw $t0, -360($fp)
-    lw $a0, -360($fp)               # write string129
+    sw $t0, -368($fp)
+    lw $a0, -368($fp)               # write string129
     li $v0, 4
     syscall
     li $a0, 10
@@ -821,171 +821,171 @@ principal.if.8.final:
 
 principal.for.9.inicializacion:
     li $t0, 0                       # int130 = 0
-    sw $t0, -368($fp)
-    lw $t0, -368($fp)               # i = int130
-    sw $t0, -364($fp)
+    sw $t0, -376($fp)
+    lw $t0, -376($fp)               # v35 = int130
+    sw $t0, -372($fp)
 
 principal.for.9.condicion:
-    lw $t0, -364($fp)               # int131 = i
-    sw $t0, -372($fp)
+    lw $t0, -372($fp)               # int131 = v35
+    sw $t0, -380($fp)
     li $t0, 3                       # int132 = 3
-    sw $t0, -376($fp)
-    lw $t0, -372($fp)               # bool133 = int131 < int132
-    lw $t1, -376($fp)
+    sw $t0, -384($fp)
+    lw $t0, -380($fp)               # bool133 = int131 < int132
+    lw $t1, -384($fp)
     slt $t2, $t0, $t1
-    sw $t2, -380($fp)
-    lw $t0, -380($fp)               # if bool133 goto principal$for$9$bloque
+    sw $t2, -388($fp)
+    lw $t0, -388($fp)               # if bool133 goto principal$for$9$bloque
     bnez $t0, principal.for.9.bloque
     j principal.for.9.final         # goto principal$for$9$final
 
 principal.for.9.incremento:
-    lw $t0, -364($fp)               # int134 = i
-    sw $t0, -384($fp)
-    lw $t0, -384($fp)               # int135 = int134 + 1
+    lw $t0, -372($fp)               # int134 = v35
+    sw $t0, -392($fp)
+    lw $t0, -392($fp)               # int135 = int134 + 1
     li $t1, 1
     add $t2, $t0, $t1
-    sw $t2, -388($fp)
-    lw $t0, -388($fp)               # i = int135
-    sw $t0, -364($fp)
+    sw $t2, -396($fp)
+    lw $t0, -396($fp)               # v35 = int135
+    sw $t0, -372($fp)
     j principal.for.9.condicion     # goto principal$for$9$condicion
 
 principal.for.9.bloque:
-    la $t9, var_arr                 # int136 = arr[i]
-    lw $t8, -364($fp)
+    la $t9, var_v4                  # int136 = v4[v35]
+    lw $t8, -372($fp)
     sll $t8, $t8, 2
     addu $t9, $t9, $t8
     lw $t0, 0($t9)
-    sw $t0, -392($fp)
+    sw $t0, -400($fp)
     li $t0, 2                       # int137 = 2
-    sw $t0, -396($fp)
-    lw $t0, -392($fp)               # int138 = int136 * int137
-    lw $t1, -396($fp)
+    sw $t0, -404($fp)
+    lw $t0, -400($fp)               # int138 = int136 * int137
+    lw $t1, -404($fp)
     mul $t2, $t0, $t1
-    sw $t2, -400($fp)
-    lw $t0, -400($fp)               # arr[i] = int138
-    la $t9, var_arr
-    lw $t8, -364($fp)
+    sw $t2, -408($fp)
+    lw $t0, -408($fp)               # v4[v35] = int138
+    la $t9, var_v4
+    lw $t8, -372($fp)
     sll $t8, $t8, 2
     addu $t9, $t9, $t8
     sw $t0, 0($t9)
-    la $t9, var_notas               # float139 = notas[i]
-    lw $t8, -364($fp)
+    la $t9, var_v6                  # float139 = v6[v35]
+    lw $t8, -372($fp)
     sll $t8, $t8, 2
     addu $t9, $t9, $t8
     l.s $f0, 0($t9)
-    s.s $f0, -404($fp)
+    s.s $f0, -412($fp)
     l.s $f0, num_5                  # float140 = 2.0
-    s.s $f0, -408($fp)
-    l.s $f0, -404($fp)              # float141 = float139 / float140
-    l.s $f2, -408($fp)
+    s.s $f0, -416($fp)
+    l.s $f0, -412($fp)              # float141 = float139 / float140
+    l.s $f2, -416($fp)
     div.s $f4, $f0, $f2
-    s.s $f4, -412($fp)
-    l.s $f0, -412($fp)              # notas[i] = float141
-    la $t9, var_notas
-    lw $t8, -364($fp)
+    s.s $f4, -420($fp)
+    l.s $f0, -420($fp)              # v6[v35] = float141
+    la $t9, var_v6
+    lw $t8, -372($fp)
     sll $t8, $t8, 2
     addu $t9, $t9, $t8
     s.s $f0, 0($t9)
-    lw $t0, -364($fp)               # int142 = i
-    sw $t0, -416($fp)
+    lw $t0, -372($fp)               # int142 = v35
+    sw $t0, -424($fp)
     li $t0, 1                       # int143 = 1
-    sw $t0, -420($fp)
-    lw $t0, -416($fp)               # int144 = int142 + int143
-    lw $t1, -420($fp)
+    sw $t0, -428($fp)
+    lw $t0, -424($fp)               # int144 = int142 + int143
+    lw $t1, -428($fp)
     add $t2, $t0, $t1
-    sw $t2, -424($fp)
-    la $t9, var_arr                 # int145 = arr[i]
-    lw $t8, -364($fp)
+    sw $t2, -432($fp)
+    la $t9, var_v4                  # int145 = v4[v35]
+    lw $t8, -372($fp)
     sll $t8, $t8, 2
     addu $t9, $t9, $t8
     lw $t0, 0($t9)
-    sw $t0, -428($fp)
-    lw $t0, -428($fp)               # _arr_[int144] = int145
-    la $t9, var__arr_
-    lw $t8, -424($fp)
+    sw $t0, -436($fp)
+    lw $t0, -436($fp)               # v2[int144] = int145
+    la $t9, var_v2
+    lw $t8, -432($fp)
     sll $t8, $t8, 2
     addu $t9, $t9, $t8
     sw $t0, 0($t9)
     j principal.for.9.incremento    # goto principal$for$9$incremento
 
 principal.for.9.final:
-    sw $zero, -432($fp)             # declaracion# int j
+    sw $zero, -440($fp)             # declaracion# int v36
 
 principal.for.10.inicializacion:
     li $t0, 10                      # int146 = 10
-    sw $t0, -436($fp)
-    lw $t0, -436($fp)               # j = int146
-    sw $t0, -432($fp)
+    sw $t0, -444($fp)
+    lw $t0, -444($fp)               # v36 = int146
+    sw $t0, -440($fp)
 
 principal.for.10.condicion:
-    lw $t0, -432($fp)               # int147 = j
-    sw $t0, -440($fp)
+    lw $t0, -440($fp)               # int147 = v36
+    sw $t0, -448($fp)
     li $t0, 0                       # int148 = 0
-    sw $t0, -444($fp)
-    lw $t0, -440($fp)               # bool149 = int147 >= int148
-    lw $t1, -444($fp)
+    sw $t0, -452($fp)
+    lw $t0, -448($fp)               # bool149 = int147 >= int148
+    lw $t1, -452($fp)
     sge $t2, $t0, $t1
-    sw $t2, -448($fp)
-    lw $t0, -448($fp)               # if bool149 goto principal$for$10$bloque
+    sw $t2, -456($fp)
+    lw $t0, -456($fp)               # if bool149 goto principal$for$10$bloque
     bnez $t0, principal.for.10.bloque
     j principal.for.10.final        # goto principal$for$10$final
 
 principal.for.10.incremento:
-    lw $t0, -432($fp)               # int150 = j
-    sw $t0, -452($fp)
-    lw $t0, -452($fp)               # int151 = int150 - 1
+    lw $t0, -440($fp)               # int150 = v36
+    sw $t0, -460($fp)
+    lw $t0, -460($fp)               # int151 = int150 - 1
     li $t1, 1
     sub $t2, $t0, $t1
-    sw $t2, -456($fp)
-    lw $t0, -456($fp)               # j = int151
-    sw $t0, -432($fp)
+    sw $t2, -464($fp)
+    lw $t0, -464($fp)               # v36 = int151
+    sw $t0, -440($fp)
     j principal.for.10.condicion    # goto principal$for$10$condicion
 
 principal.for.10.bloque:
-    lw $t0, -432($fp)               # int152 = j
-    sw $t0, -460($fp)
+    lw $t0, -440($fp)               # int152 = v36
+    sw $t0, -468($fp)
     li $t0, 5                       # int153 = 5
-    sw $t0, -464($fp)
-    lw $t0, -460($fp)               # bool154 = int152 < int153
-    lw $t1, -464($fp)
-    slt $t2, $t0, $t1
-    sw $t2, -468($fp)
-    lw $t0, var_activo              # bool155 = activo
     sw $t0, -472($fp)
-    lw $t0, -468($fp)               # bool156 = bool154 or bool155
+    lw $t0, -468($fp)               # bool154 = int152 < int153
     lw $t1, -472($fp)
-    or $t2, $t0, $t1
+    slt $t2, $t0, $t1
     sw $t2, -476($fp)
-    lw $t0, -476($fp)               # if bool156 goto principal$if$11$bloque1
+    lw $t0, var_v7                  # bool155 = v7
+    sw $t0, -480($fp)
+    lw $t0, -476($fp)               # bool156 = bool154 or bool155
+    lw $t1, -480($fp)
+    or $t2, $t0, $t1
+    sw $t2, -484($fp)
+    lw $t0, -484($fp)               # if bool156 goto principal$if$11$bloque1
     bnez $t0, principal.if.11.bloque1
     j principal.if.11.siguiente1    # goto principal$if$11$siguiente1
 
 principal.if.11.bloque1:
 
 principal.while.12.condicion:
-    lw $t0, -432($fp)               # int157 = j
-    sw $t0, -480($fp)
+    lw $t0, -440($fp)               # int157 = v36
+    sw $t0, -488($fp)
     li $t0, 2                       # int158 = 2
-    sw $t0, -484($fp)
-    lw $t0, -480($fp)               # bool159 = int157 > int158
-    lw $t1, -484($fp)
+    sw $t0, -492($fp)
+    lw $t0, -488($fp)               # bool159 = int157 > int158
+    lw $t1, -492($fp)
     sgt $t2, $t0, $t1
-    sw $t2, -488($fp)
-    lw $t0, -488($fp)               # if bool159 goto principal$while$12$bloque
+    sw $t2, -496($fp)
+    lw $t0, -496($fp)               # if bool159 goto principal$while$12$bloque
     bnez $t0, principal.while.12.bloque
     j principal.while.12.final      # goto principal$while$12$final
 
 principal.while.12.bloque:
-    lw $t0, -432($fp)               # int160 = j
-    sw $t0, -492($fp)
+    lw $t0, -440($fp)               # int160 = v36
+    sw $t0, -500($fp)
     li $t0, 1                       # int161 = 1
-    sw $t0, -496($fp)
-    lw $t0, -492($fp)               # int162 = int160 - int161
-    lw $t1, -496($fp)
+    sw $t0, -504($fp)
+    lw $t0, -500($fp)               # int162 = int160 - int161
+    lw $t1, -504($fp)
     sub $t2, $t0, $t1
-    sw $t2, -500($fp)
-    lw $t0, -500($fp)               # j = int162
-    sw $t0, -432($fp)
+    sw $t2, -508($fp)
+    lw $t0, -508($fp)               # v36 = int162
+    sw $t0, -440($fp)
     j principal.while.12.final      # goto principal$while$12$final
     j principal.while.12.condicion  # goto principal$while$12$condicion
 
