@@ -1,7 +1,7 @@
   Árbol de ámbitos
 
   global  (8 símbolos)
-  ├── funcion func1  (8 símbolos)
+  ├── funcion func1  (6 símbolos)
   │   ├── if  (2 símbolos)
   │   ├── elif  (1 símbolo)
   │   ├── else  (2 símbolos)
@@ -28,38 +28,36 @@
   ├─────┼────────────────────┼───────────────┼─────────┼──────────────────────────┼───────┼────────────┼─────────────┼────────────────────────┼──────────┼───────┼─────┤
   │ 9   │ x22                │ parámetro     │ char    │ función func1            │ 1     │ —          │ pila+0      │ —                      │ privado  │ 7     │ 22  │
   │ 10  │ x                  │ variable      │ float   │ función func1            │ 4     │ —          │ pila+1      │ -0.01                  │ privado  │ 9     │ 12  │
-  │ 11  │ _x22_              │ variable      │ char    │ función func1            │ 1     │ —          │ pila+5      │ 'a'                    │ privado  │ 10    │ 11  │
-  │ 12  │ _miChar_           │ variable      │ char    │ función func1            │ 1     │ —          │ pila+6      │ '!'                    │ privado  │ 11    │ 11  │
-  │ 13  │ _miChar2_          │ variable      │ char    │ función func1            │ 1     │ —          │ pila+7      │ '!'                    │ privado  │ 12    │ 11  │
-  │ 14  │ _x30_              │ variable      │ int     │ función func1            │ 4     │ —          │ pila+8      │ 1                      │ privado  │ 13    │ 10  │
-  │ 15  │ _x40_              │ variable      │ bool    │ función func1            │ 1     │ —          │ pila+12     │ false                  │ privado  │ 14    │ 11  │
-  │ 16  │ _x50_              │ arreglo       │ float   │ función func1            │ 4000  │ [0..999]   │ pila+13     │ ¿: 4, 5, 4, 5, 4, 5 :? │ privado  │ 15    │ 12  │
+  │ 11  │ _miChar_           │ variable      │ char    │ función func1            │ 1     │ —          │ pila+5      │ '!'                    │ privado  │ 11    │ 11  │
+  │ 12  │ _miChar2_          │ variable      │ char    │ función func1            │ 1     │ —          │ pila+6      │ '!'                    │ privado  │ 12    │ 11  │
+  │ 13  │ _x30_              │ variable      │ int     │ función func1            │ 4     │ —          │ pila+7      │ 1                      │ privado  │ 13    │ 10  │
+  │ 14  │ _x40_              │ variable      │ bool    │ función func1            │ 1     │ —          │ pila+11     │ false                  │ privado  │ 14    │ 11  │
   ├─────┼────────────────────┼───────────────┼─────────┼──────────────────────────┼───────┼────────────┼─────────────┼────────────────────────┼──────────┼───────┼─────┤
-  │ 17  │ y                  │ variable      │ int     │ función func1 › if       │ 4     │ —          │ pila+4013   │ —                      │ privado  │ 21    │ 11  │
-  │ 18  │ ch33               │ variable      │ char    │ función func1 › if       │ 1     │ —          │ pila+4017   │ 'a'                    │ privado  │ 23    │ 12  │
+  │ 15  │ y                  │ variable      │ int     │ función func1 › if       │ 4     │ —          │ pila+12     │ —                      │ privado  │ 21    │ 11  │
+  │ 16  │ ch33               │ variable      │ char    │ función func1 › if       │ 1     │ —          │ pila+16     │ 'a'                    │ privado  │ 23    │ 12  │
   ├─────┼────────────────────┼───────────────┼─────────┼──────────────────────────┼───────┼────────────┼─────────────┼────────────────────────┼──────────┼───────┼─────┤
-  │ 19  │ y                  │ variable      │ int     │ función func1 › elif     │ 4     │ —          │ pila+4018   │ —                      │ privado  │ 26    │ 11  │
+  │ 17  │ y                  │ variable      │ int     │ función func1 › elif     │ 4     │ —          │ pila+17     │ —                      │ privado  │ 26    │ 11  │
   ├─────┼────────────────────┼───────────────┼─────────┼──────────────────────────┼───────┼────────────┼─────────────┼────────────────────────┼──────────┼───────┼─────┤
-  │ 20  │ y                  │ variable      │ int     │ función func1 › else     │ 4     │ —          │ pila+4022   │ —                      │ privado  │ 29    │ 11  │
-  │ 21  │ str2               │ variable      │ string  │ función func1 › else     │ 4     │ —          │ pila+4026   │ "sdff"                 │ privado  │ 30    │ 14  │
+  │ 18  │ y                  │ variable      │ int     │ función func1 › else     │ 4     │ —          │ pila+21     │ —                      │ privado  │ 29    │ 11  │
+  │ 19  │ str2               │ variable      │ string  │ función func1 › else     │ 4     │ —          │ pila+25     │ "sdff"                 │ privado  │ 30    │ 14  │
   ├─────┼────────────────────┼───────────────┼─────────┼──────────────────────────┼───────┼────────────┼─────────────┼────────────────────────┼──────────┼───────┼─────┤
-  │ 22  │ _b1_               │ parámetro     │ bool    │ función _func2_          │ 1     │ —          │ pila+0      │ —                      │ privado  │ 41    │ 24  │
-  │ 23  │ _i1_               │ parámetro     │ int     │ función _func2_          │ 4     │ —          │ pila+1      │ —                      │ privado  │ 41    │ 34  │
-  │ 24  │ x                  │ variable      │ int     │ función _func2_          │ 4     │ —          │ pila+5      │ —                      │ privado  │ 42    │ 10  │
+  │ 20  │ _b1_               │ parámetro     │ bool    │ función _func2_          │ 1     │ —          │ pila+0      │ —                      │ privado  │ 41    │ 24  │
+  │ 21  │ _i1_               │ parámetro     │ int     │ función _func2_          │ 4     │ —          │ pila+1      │ —                      │ privado  │ 41    │ 34  │
+  │ 22  │ x                  │ variable      │ int     │ función _func2_          │ 4     │ —          │ pila+5      │ —                      │ privado  │ 42    │ 10  │
   ├─────┼────────────────────┼───────────────┼─────────┼──────────────────────────┼───────┼────────────┼─────────────┼────────────────────────┼──────────┼───────┼─────┤
-  │ 25  │ _b1_               │ variable      │ string  │ función _func3_          │ 4     │ —          │ pila+0      │ —                      │ privado  │ 47    │ 13  │
+  │ 23  │ _b1_               │ variable      │ string  │ función _func3_          │ 4     │ —          │ pila+0      │ —                      │ privado  │ 47    │ 13  │
   ├─────┼────────────────────┼───────────────┼─────────┼──────────────────────────┼───────┼────────────┼─────────────┼────────────────────────┼──────────┼───────┼─────┤
-  │ 26  │ miChar             │ variable      │ char    │ procedimiento principal  │ 1     │ —          │ pila+0      │ '!'                    │ privado  │ 55    │ 11  │
-  │ 27  │ miChar2            │ variable      │ char    │ procedimiento principal  │ 1     │ —          │ pila+1      │ '!'                    │ privado  │ 56    │ 11  │
-  │ 28  │ str1               │ variable      │ string  │ procedimiento principal  │ 4     │ —          │ pila+2      │ "Mi string 1"          │ privado  │ 57    │ 13  │
-  │ 29  │ fl1                │ variable      │ float   │ procedimiento principal  │ 4     │ —          │ pila+6      │ —                      │ privado  │ 58    │ 12  │
-  │ 30  │ x                  │ variable      │ int     │ procedimiento principal  │ 4     │ —          │ pila+10     │ 5                      │ privado  │ 60    │ 9   │
-  │ 31  │ in1                │ variable      │ int     │ procedimiento principal  │ 4     │ —          │ pila+14     │ x - -14 + x mod 7 / 15 │ privado  │ 62    │ 9   │
-  │ 32  │ fl2                │ variable      │ float   │ procedimiento principal  │ 4     │ —          │ pila+18     │ 3.7 pot fl1 + є: 45.6  │ privado  │ 64    │ 11  │
+  │ 24  │ miChar             │ variable      │ char    │ procedimiento principal  │ 1     │ —          │ pila+0      │ '!'                    │ privado  │ 55    │ 11  │
+  │ 25  │ miChar2            │ variable      │ char    │ procedimiento principal  │ 1     │ —          │ pila+1      │ '!'                    │ privado  │ 56    │ 11  │
+  │ 26  │ str1               │ variable      │ string  │ procedimiento principal  │ 4     │ —          │ pila+2      │ "Mi string 1"          │ privado  │ 57    │ 13  │
+  │ 27  │ fl1                │ variable      │ float   │ procedimiento principal  │ 4     │ —          │ pila+6      │ —                      │ privado  │ 58    │ 12  │
+  │ 28  │ x                  │ variable      │ int     │ procedimiento principal  │ 4     │ —          │ pila+10     │ 5                      │ privado  │ 60    │ 9   │
+  │ 29  │ in1                │ variable      │ int     │ procedimiento principal  │ 4     │ —          │ pila+14     │ x - -14 + x mod 7 / 15 │ privado  │ 62    │ 9   │
+  │ 30  │ fl2                │ variable      │ float   │ procedimiento principal  │ 4     │ —          │ pila+18     │ 3.7 pot fl1 + є: 45.6  │ privado  │ 64    │ 11  │
   │     │                    │               │         │                          │       │            │             │ mod 76 :э              │          │       │     │
-  │ 33  │ bl0                │ variable      │ bool    │ procedimiento principal  │ 1     │ —          │ pila+22     │ ʃ: 6.7 :ʅ != ʃ: 8 // 9 │ privado  │ 71    │ 11  │
+  │ 31  │ bl0                │ variable      │ bool    │ procedimiento principal  │ 1     │ —          │ pila+22     │ ʃ: 6.7 :ʅ != ʃ: 8 // 9 │ privado  │ 71    │ 11  │
   │     │                    │               │         │                          │       │            │             │ :ʅ                     │          │       │     │
-  │ 34  │ bl1                │ variable      │ bool    │ procedimiento principal  │ 1     │ —          │ pila+23     │ є: ʃ: in1 :ʅ > ʃ: fl1  │ privado  │ 73    │ 11  │
+  │ 32  │ bl1                │ variable      │ bool    │ procedimiento principal  │ 1     │ —          │ pila+23     │ є: ʃ: in1 :ʅ > ʃ: fl1  │ privado  │ 73    │ 11  │
   │     │                    │               │         │                          │       │            │             │ :ʅ :э θ Σ є: є: ʃ:     │          │       │     │
   │     │                    │               │         │                          │       │            │             │ func2 є: 3, in1 :э :ʅ  │          │       │     │
   │     │                    │               │         │                          │       │            │             │ >= ʃ: 56 :ʅ :э :э      │          │       │     │
